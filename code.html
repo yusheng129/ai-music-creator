@@ -1,0 +1,1160 @@
+<!--
+  Copyright (c) 2026 AI Music Creator
+  All rights reserved. This source code is licensed under MIT License.
+  Unauthorized copying, distribution, or modification is strictly prohibited.
+-->
+<html class="dark" lang="zh-CN"><head></head><body class="bg-background text-on-background font-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">```html
+
+
+
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AuraSynth | AI 音乐创作工作室</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#d3e4fe",
+                        "surface-container": "#102034",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#283044",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "tertiary-fixed": "#dae2fd",
+                        "error-container": "#93000a",
+                        "on-primary-container": "#5b0017",
+                        "background": "#031427",
+                        "surface-dim": "#031427",
+                        "on-error": "#690005",
+                        "on-primary-fixed": "#40000e",
+                        "on-secondary-fixed-variant": "#5516be",
+                        "on-primary-fixed-variant": "#91002b",
+                        "primary-container": "#fc536d",
+                        "inverse-primary": "#b71d3f",
+                        "surface-tint": "#ffb2b7",
+                        "on-tertiary-fixed": "#131b2e",
+                        "on-primary": "#67001c",
+                        "on-background": "#d3e4fe",
+                        "secondary-fixed": "#e9ddff",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#5a4042",
+                        "outline": "#a9898a",
+                        "surface-container-lowest": "#000f21",
+                        "tertiary": "#bec6e0",
+                        "on-secondary-fixed": "#23005c",
+                        "surface-container-low": "#0b1c30",
+                        "inverse-surface": "#d3e4fe",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "primary-fixed": "#ffdadb",
+                        "surface": "#031427",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "primary": "#ffb2b7",
+                        "on-tertiary-container": "#22293d",
+                        "primary-fixed-dim": "#ffb2b7",
+                        "surface-bright": "#2a3a4f",
+                        "secondary-container": "#571bc1",
+                        "surface-container-highest": "#26364a",
+                        "surface-container-high": "#1b2b3f",
+                        "tertiary-container": "#8990a8",
+                        "surface-variant": "#26364a",
+                        "inverse-on-surface": "#213145",
+                        "on-secondary": "#3c0091",
+                        "on-secondary-container": "#c4abff",
+                        "secondary": "#d0bcff",
+                        "on-surface-variant": "#e2bebf"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit-4": "16px",
+                        "unit-6": "24px",
+                        "gutter": "20px",
+                        "unit-8": "32px",
+                        "unit-1": "4px",
+                        "unit-2": "8px",
+                        "base": "4px",
+                        "margin-page": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Space Grotesk"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 20px rgba(252, 83, 109, 0.2);
+        }
+        .gradient-btn {
+            background: linear-gradient(135deg, #e94560 0%, #8b5cf6 100%);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+        ::-webkit-scrollbar-thumb { background: rgba(252, 83, 109, 0.3); border-radius: 10px; }
+        
+        .color-tag.selected { background: #e94560; color: #fff; }
+        
+        .output { background: rgba(15,15,35,0.8); padding: 15px; border-radius: 8px; margin-top: 12px; white-space: pre-wrap; font-size: 13px; max-height: 120px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.05); }
+        .error { color: #f87171; background: rgba(15,15,35,0.8); padding: 15px; border-radius: 8px; margin-top: 12px;}
+        .success { color: #4ade80; background: rgba(15,15,35,0.8); padding: 15px; border-radius: 8px; margin-top: 12px;}
+
+        .save-status-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 8px; font-size: 12px; border: 1px solid rgba(255,255,255,0.1); }
+        .save-status-item .name { color: #d3e4fe; font-weight: 500; }
+        .save-status-item .status { font-size: 12px; color: #a9898a; }
+        .download-indicator { display: inline-flex; align-items: center; gap: 5px; }
+        .indicator-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .indicator-dot.red { background: #f87171; box-shadow: 0 0 8px #f87171; }
+        .indicator-dot.green { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+    </style>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/40 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-6 h-16 shadow-[0_0_20px_rgba(233,69,96,0.1)]">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-bold tracking-tighter text-rose-500 uppercase font-space-grotesk tracking-tight">AuraSynth</span>
+<div class="h-4 w-px bg-white/20 mx-2 hidden sm:block"></div>
+<div class="hidden sm:flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-gradient-to-br from-rose-500 to-violet-600 flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-white text-xs" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div>
+<span class="text-rose-500 font-headline-md text-sm font-medium font-space-grotesk">丰丰工作室</span>
+<span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest ml-1">AI 引擎 v2.4</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:block">
+<input class="bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-sm w-64 focus:outline-none focus:border-rose-500 transition-colors" placeholder="搜索项目..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:text-rose-400 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-400 hover:text-rose-400 transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-rose-500/50">
+<img alt="用户头像" class="w-full h-full object-cover" data-alt="Close-up portrait of a digital artist with colorful studio lighting highlights on their face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChncLtaIVmynx-4zaKtBhbFyQjOr6wWEjPOc3birtw7awrhtuNEItBSwUnuI7cj0yhg5RPO1i8Q3aJa-p6wDGDugRNaUlo0jFKKk31UWmQa6aNzMnewiAXvfRpn0TsGMQfgcm5qTj2HSCb65-ajIo_E1-4wRivzM6OlinDPQWDcAY8fK8i1srmIFhoRNrSZ0jip7co4W6S2G4HazX1G6erAmP3mix28KdyEtqC-UnWDPxLCGABgw2Kp2omgWSY1wzFw66sX_Ycgw"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-20 px-4 md:px-8 pb-12 w-full">
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Page Header -->
+<div class="flex items-end justify-between">
+<div>
+<h1 class="font-headline-xl text-on-surface">创意工作台</h1>
+<p class="text-slate-400 mt-2">利用神经合成工具雕琢您的声音愿景。</p>
+</div>
+<div class="flex gap-3">
+<div class="flex items-center gap-2 px-4 py-2 rounded-xl glass-card text-sm text-rose-400 border-rose-500/20">
+<span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                    神经引擎已激活
+                </div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Lyrics Forge (Top Left / Full Width Mobile) -->
+<section class="col-span-12 lg:col-span-7 glass-card rounded-2xl p-6 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-rose-500" data-icon="stylus_note">stylus_note</span>
+<h2 class="font-headline-md text-on-surface">歌词创作</h2>
+</div>
+<div class="flex gap-2">
+<select class="bg-white/5 border-white/10 rounded-lg text-xs px-3 py-1.5 focus:ring-rose-500 focus:border-rose-500 text-slate-300" id="lyrics-genre">
+<option value="流行">流行</option>
+<option value="HipHop">Hip-Hop</option>
+<option value="摇滚">摇滚</option>
+<option value="电子">电子</option>
+<option value="民谣">民谣</option>
+<option value="R&amp;B">R&amp;B</option>
+<option value="爵士">爵士</option>
+</select>
+</div>
+</div>
+<div class="relative flex-1">
+<textarea class="w-full h-80 bg-slate-900/40 border border-white/10 rounded-xl p-6 text-on-surface-variant font-body-md focus:ring-1 focus:ring-rose-500 transition-all resize-none placeholder:text-slate-600" id="lyrics-output-text" placeholder="歌词将在此创作..."></textarea>
+<div class="absolute bottom-4 right-4">
+<button class="gradient-btn text-white px-6 py-2.5 rounded-full flex items-center gap-2 font-headline-md text-sm neon-glow-primary hover:scale-[1.02] transition-transform active:scale-95" id="btn-generate-lyrics" onclick="generateLyricsNew()">
+<span class="material-symbols-outlined text-base" data-icon="bolt">bolt</span>
+                            生成
+                        </button>
+</div>
+</div>
+<div id="lyrics-status"></div>
+<div class="grid grid-cols-3 gap-4">
+<input class="col-span-2 bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-rose-500 focus:ring-0" id="lyrics-theme" placeholder="歌词主题：例如关于梦想和坚持的嘻哈歌曲" type="text"/>
+<div class="flex items-center gap-2 px-3 bg-white/5 border border-white/10 rounded-lg">
+<span class="text-xs text-slate-500">押韵</span>
+<input checked="" class="rounded border-white/10 text-rose-500 focus:ring-rose-500 bg-transparent" type="checkbox"/>
+</div>
+</div>
+</section>
+<!-- Sonic Composer (Top Right / Full Width Mobile) -->
+<section class="col-span-12 lg:col-span-5 glass-card rounded-2xl p-6 flex flex-col gap-6 h-full max-h-[800px] overflow-y-auto">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-rose-500" data-icon="waves">waves</span>
+<h2 class="font-headline-md text-on-surface">AI 作曲</h2>
+</div>
+<select class="bg-white/5 border-white/10 rounded-lg text-xs px-3 py-1.5 focus:ring-rose-500 focus:border-rose-500 text-slate-300" id="compose-mode" onchange="toggleComposeMode()">
+<option value="text">文本框模式</option>
+<option value="form">表单模式</option>
+<option selected="" value="both">文本框+表单</option>
+</select>
+</div>
+<div class="space-y-4" id="compose-text-section">
+<textarea class="w-full h-24 bg-slate-900/40 border border-white/10 rounded-xl p-4 text-sm text-on-surface-variant focus:ring-1 focus:ring-rose-500 transition-all resize-none placeholder:text-slate-600" id="compose-prompt-text" placeholder="直接输入提示词，如：HipHop, 冷酷, 自信, 90年代复古风格"></textarea>
+</div>
+<div class="space-y-6" id="compose-form-section">
+<div class="space-y-3">
+<label class="text-xs font-bold text-slate-400 uppercase block">核心风格定位</label>
+<div class="grid grid-cols-2 gap-2">
+<select class="bg-white/5 border-white/10 rounded-lg text-xs px-3 py-2 text-slate-300 w-full" id="compose-main-style" onchange="updateSubStyle()">
+<option value="HipHop">Hip-Hop</option>
+<option value="EDM">EDM</option>
+<option value="Pop">Pop</option>
+<option value="Rock">Rock</option>
+<option value="Electronic">电子实验</option>
+<option value="Fusion">融合风格</option>
+</select>
+<select class="bg-white/5 border-white/10 rounded-lg text-xs px-3 py-2 text-slate-300 w-full" id="compose-sub-style">
+<option value="Trap">Trap</option>
+<option value="BoomBap">Boom Bap</option>
+<option value="Drill">Drill</option>
+<option value="Memphis">Memphis</option>
+<option value="Detroit">Detroit</option>
+</select>
+</div>
+<select class="bg-white/5 border-white/10 rounded-lg text-xs px-3 py-2 text-slate-300 w-full" id="compose-era">
+<option value="">年代不限</option>
+<option value="2010s">2010s</option>
+<option value="2020s">2020s</option>
+<option value="Underground">Underground</option>
+<option value="Retro">Retro</option>
+</select>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<label class="text-xs font-bold text-slate-400 uppercase">速度 (BPM)</label>
+<span class="text-rose-500 font-headline-md text-sm" id="bpm-value">128</span>
+</div>
+<input class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-rose-500" id="compose-bpm" max="200" min="60" oninput="document.getElementById('bpm-value').textContent=this.value" type="range" value="128"/>
+<div class="grid grid-cols-2 gap-2 mt-3">
+<select class="bg-white/5 border-white/10 rounded-lg text-xs px-3 py-2 text-slate-300 w-full" id="compose-rhythm">
+<option value="Straight">Straight</option>
+<option value="Swing">Swing</option>
+<option value="Shuffle">Shuffle</option>
+<option value="Triplet">Triplet-heavy</option>
+</select>
+<select class="bg-white/5 border-white/10 rounded-lg text-xs px-3 py-2 text-slate-300 w-full" id="compose-drums">
+<option value="Electronic">Electronic</option>
+<option value="Acoustic">Acoustic</option>
+<option value="Hybrid">Hybrid</option>
+<option value="LoFi">Lo-fi</option>
+<option value="Glitch">Glitch</option>
+</select>
+</div>
+</div>
+<div>
+<label class="text-xs font-bold text-slate-400 uppercase block mb-3">音色特征</label>
+<div class="flex flex-wrap gap-2" id="compose-timbre-tags">
+<span class="color-tag px-3 py-1.5 rounded-lg border border-white/10 text-slate-400 text-xs font-medium cursor-pointer hover:border-white/30 transition-colors" onclick="toggleTag(this, 'timbre')">温暖</span>
+<span class="color-tag px-3 py-1.5 rounded-lg border border-white/10 text-slate-400 text-xs font-medium cursor-pointer hover:border-white/30 transition-colors" onclick="toggleTag(this, 'timbre')">冰冷</span>
+<span class="color-tag px-3 py-1.5 rounded-lg border border-white/10 text-slate-400 text-xs font-medium cursor-pointer hover:border-white/30 transition-colors" onclick="toggleTag(this, 'timbre')">干净</span>
+<span class="color-tag px-3 py-1.5 rounded-lg border border-white/10 text-slate-400 text-xs font-medium cursor-pointer hover:border-white/30 transition-colors" onclick="toggleTag(this, 'timbre')">Lo-fi</span>
+<span class="color-tag px-3 py-1.5 rounded-lg border border-white/10 text-slate-400 text-xs font-medium cursor-pointer hover:border-white/30 transition-colors" onclick="toggleTag(this, 'timbre')">超现实</span>
+<span class="color-tag px-3 py-1.5 rounded-lg border border-white/10 text-slate-400 text-xs font-medium cursor-pointer hover:border-white/30 transition-colors" onclick="toggleTag(this, 'timbre')">有机</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2">
+<label class="text-[10px] font-bold text-slate-500 uppercase">情绪</label>
+<select class="w-full bg-transparent border-none text-xs p-0 focus:ring-0 text-slate-200" id="compose-mood">
+<option value="愤怒">愤怒</option>
+<option value="忧郁">忧郁</option>
+<option value="Euphoria">Euphoria</option>
+<option value="焦虑">焦虑</option>
+<option value="平静">平静</option>
+<option value="浪漫">浪漫</option>
+<option value="诡异">诡异</option>
+<option value="怀旧">怀旧</option>
+</select>
+</div>
+<div class="p-3 rounded-xl bg-white/5 border border-white/10 space-y-2">
+<label class="text-[10px] font-bold text-slate-500 uppercase">能量</label>
+<select class="w-full bg-transparent border-none text-xs p-0 focus:ring-0 text-slate-200" id="compose-energy">
+<option value="flat">Flat</option>
+<option value="build-up">Build-up</option>
+<option value="peak-drop">Peak-drop</option>
+<option value="wave">波浪式</option>
+<option value="rising">持续攀升</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<select class="bg-white/5 border-white/10 rounded-lg text-xs px-3 py-2 text-slate-300 w-full" id="compose-low-freq">
+<option value="808">低频: 808</option>
+<option value="SubBass">低频: Sub Bass</option>
+<option value="AcousticBass">低频: 原声贝斯</option>
+<option value="SynthBass">低频: 合成贝斯</option>
+</select>
+<select class="bg-white/5 border-white/10 rounded-lg text-xs px-3 py-2 text-slate-300 w-full" id="compose-mid-freq">
+<option value="Rhodes">中频: Rhodes</option>
+<option value="SynthPad">中频: 合成Pad</option>
+<option value="Guitar">中频: 吉他</option>
+<option value="Piano">中频: 钢琴</option>
+</select>
+<select class="bg-white/5 border-white/10 rounded-lg text-xs px-3 py-2 text-slate-300 w-full" id="compose-high-freq">
+<option value="Bell">高频: 钟琴</option>
+<option value="SynthBell">高频: 合成Bell</option>
+<option value="WhiteNoise">高频: 白噪</option>
+</select>
+<select class="bg-white/5 border-white/10 rounded-lg text-xs px-3 py-2 text-slate-300 w-full" id="compose-percussion">
+<option value="ElectronicDrums">打击: 电子鼓机</option>
+<option value="AcousticDrums">打击: 原声套鼓</option>
+<option value="WorldPerc">打击: 世界打击乐</option>
+</select>
+</div>
+<div class="space-y-2">
+<input class="bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-rose-500 focus:ring-0 w-full text-slate-300" id="compose-reference" placeholder="参考曲目：例如 Kendrick Lamar - HUMBLE" type="text"/>
+<div class="flex gap-2">
+<input class="bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-rose-500 focus:ring-0 w-full text-slate-300" id="compose-duration" max="600" min="60" type="number" value="180"/>
+<select class="bg-white/5 border-white/10 rounded-lg text-xs px-3 py-2 text-slate-300 w-full" id="compose-version">
+<option value="Instrumental">Instrumental</option>
+<option value="WithHook">With Hook</option>
+<option value="Stems">Stems</option>
+</select>
+</div>
+</div>
+</div>
+<div class="mt-4">
+<label class="text-xs font-bold text-slate-400 uppercase block mb-2">作词关联</label>
+<textarea class="w-full h-24 bg-slate-900/40 border border-white/10 rounded-xl p-4 text-sm text-on-surface-variant focus:ring-1 focus:ring-rose-500 transition-all resize-none placeholder:text-slate-600" id="compose-lyrics" placeholder="在此处输入作曲用歌词..."></textarea>
+</div>
+<div class="mt-4 flex gap-2">
+<input class="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-rose-500 focus:ring-0 text-slate-300" id="compose-name" placeholder="保存文件名 (my_song)" type="text" value="ai_music"/>
+</div>
+<div class="flex gap-2 mt-4">
+<button class="flex-1 py-3 rounded-xl gradient-btn text-white font-headline-md text-sm neon-glow-primary transition-colors mt-auto" id="compose-btn" onclick="composeMusicNew()">
+                    生成音乐
+                </button>
+<button class="flex-1 py-3 rounded-xl border border-rose-500/30 text-rose-500 font-headline-md text-sm hover:bg-rose-500/10 transition-colors mt-auto disabled:opacity-50 disabled:cursor-not-allowed" disabled="" id="save-compose-btn" onclick="saveComposeMusicNew()">
+                    保存音乐
+                </button>
+</div>
+<div id="compose-output"></div>
+<div class="mt-6 border-t border-white/10 pt-4">
+<h3 class="text-sm font-medium text-rose-500 mb-3">生成状态</h3>
+<div id="save-status-list">
+<div class="text-xs text-slate-500">暂无生成记录</div>
+</div>
+</div>
+</section>
+<!-- Vocal Clone & Cover (Bottom Left) -->
+<section class="col-span-12 lg:col-span-8 glass-card rounded-2xl overflow-hidden">
+<div class="flex border-b border-white/10 flex-col md:flex-row">
+<div class="p-6 md:border-r border-b md:border-b-0 border-white/10 md:w-1/2 space-y-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-rose-500" data-icon="settings_voice">settings_voice</span>
+<h2 class="font-headline-md text-on-surface">音色库</h2>
+</div>
+<div class="space-y-4">
+<div id="voice-list"></div>
+<div id="voice-select-list" style="display:none;"></div> <!-- Hidden select list as it's merged into UI -->
+<div class="mt-4 space-y-3">
+<h3 class="text-xs font-bold text-slate-400 uppercase">上传新音色</h3>
+<label class="border-2 border-dashed border-white/10 rounded-xl p-4 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-white/5 transition-colors group">
+<span class="material-symbols-outlined text-slate-500 group-hover:text-rose-500 transition-colors" data-icon="upload">upload</span>
+<span class="text-xs text-slate-400">选择音频文件</span>
+<input accept="audio/*" class="hidden" id="voice-file" onchange="handleVoiceFile(this)" type="file"/>
+</label>
+<input class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-rose-500 focus:ring-0 text-slate-300" id="voice-name" placeholder="音色名称（必填）" type="text"/>
+<button class="w-full py-2 rounded-lg border border-slate-600 text-slate-300 text-xs hover:bg-white/5 transition-colors" onclick="preprocessAndSaveVoice()">预处理并保存音色</button>
+<div id="voice-upload-output"></div>
+</div>
+</div>
+</div>
+<div class="p-6 md:w-1/2 space-y-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-rose-500" data-icon="music_cast">music_cast</span>
+<h2 class="font-headline-md text-on-surface">翻唱配置</h2>
+</div>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-slate-500 uppercase">输入歌词映射（选择音色后显示）</label>
+<textarea class="w-full h-32 bg-slate-900/40 rounded-lg p-3 text-xs text-slate-400 border border-white/10 focus:border-rose-500 focus:ring-0 resize-none" id="formatted-lyrics" placeholder="选择音色后这里会显示识别到的歌词，您可以修改后生成翻唱"></textarea>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-slate-500 uppercase">保存文件名</label>
+<input class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm focus:border-rose-500 focus:ring-0 text-slate-300" id="cover-name" placeholder="my_cover" type="text" value="ai_cover"/>
+</div>
+<div class="flex flex-col gap-2">
+<button class="w-full gradient-btn text-white py-2 rounded-xl text-sm neon-glow-primary disabled:opacity-50 disabled:cursor-not-allowed" disabled="" id="cover-btn" onclick="generateCover()">
+                                生成翻唱 (特征模式)
+                            </button>
+<button class="w-full bg-rose-500/20 text-rose-500 py-2 rounded-xl text-sm border border-rose-500/30 hover:bg-rose-500/30 disabled:opacity-50 disabled:cursor-not-allowed" disabled="" id="cover-direct-btn" onclick="generateCoverDirect()">
+                                生成翻唱 (直传模式)
+                            </button>
+<button class="w-full py-2 rounded-xl border border-slate-600 text-slate-300 text-sm hover:bg-white/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled="" id="save-cover-btn" onclick="saveCoverMusic()">
+                                保存翻唱
+                            </button>
+</div>
+<div id="cover-output"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Direct Audio Lab (Bottom Right) -->
+<section class="col-span-12 lg:col-span-4 glass-card rounded-2xl p-6 flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-rose-500" data-icon="biotech">biotech</span>
+<h2 class="font-headline-md text-on-surface">直接翻唱 (Base64)</h2>
+</div>
+<div class="text-xs text-slate-400 mb-2">直接上传音频文件，用该音色演唱您输入的歌词</div>
+<div class="flex-1 border-2 border-dashed border-white/10 rounded-2xl flex flex-col items-center justify-center p-6 text-center gap-4 bg-slate-950/20">
+<div class="w-12 h-12 rounded-full bg-rose-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-rose-500 text-2xl" data-icon="audio_file">audio_file</span>
+</div>
+<input accept="audio/*" class="hidden" id="direct-voice-file" onchange="handleDirectVoiceFile(this)" type="file"/>
+<label class="bg-white/5 border border-white/10 px-4 py-2 rounded-lg text-xs text-slate-300 cursor-pointer hover:bg-white/10 transition-colors" for="direct-voice-file">
+                        选择音频文件提取音色
+                    </label>
+<div class="text-[10px] text-slate-500" id="direct-file-info">未选择文件</div>
+</div>
+<div class="space-y-3">
+<textarea class="w-full h-24 bg-slate-900/40 border border-white/10 rounded-xl p-3 text-xs text-slate-300 focus:border-rose-500 focus:ring-0 resize-none" id="direct-lyrics" placeholder="在这里输入您想让这个音色唱的歌词"></textarea>
+<input class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs focus:border-rose-500 focus:ring-0 text-slate-300" id="direct-prompt" placeholder="风格描述，如：HipHop, 冷酷, 自信" type="text"/>
+<input class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs focus:border-rose-500 focus:ring-0 text-slate-300" id="direct-cover-name" placeholder="保存文件名" type="text" value="direct_cover"/>
+<div class="flex gap-2">
+<button class="flex-1 py-2 text-xs gradient-btn text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed" disabled="" id="direct-cover-btn" onclick="generateDirectCover()">生成</button>
+<button class="flex-1 py-2 text-xs border border-slate-600 text-slate-300 rounded-lg hover:bg-white/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled="" id="save-direct-cover-btn" onclick="saveDirectCover()">保存</button>
+</div>
+<div id="direct-cover-output"></div>
+</div>
+</section>
+</div>
+<!-- Global Player Bar (Floating) -->
+<div class="fixed bottom-8 left-8 right-8 glass-card rounded-2xl px-6 py-4 flex items-center gap-8 shadow-2xl z-50">
+<div class="flex items-center gap-4 min-w-[200px]">
+<div class="w-12 h-12 rounded-lg overflow-hidden relative group">
+<img alt="当前曲目" class="w-full h-full object-cover" data-alt="Vibrant abstract 3D render of sound waves and neon particles on a black background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRlrd0tDqrahzKgXcAsG4OOmlcpuL-uzoKxc6cgv7EPj5eePJ-bEdBPY15Pd7XrY2MyAe_zhhugHIhp9jjjwpRaighmPDlfYAXzRuewdWabzm3w0r9SRlcdQqSAic89MZ7hqAuWxth8sZ2rFqTC80-N3ztJEJ_jawkI0j7euVSmQ3l8ljNveJ5DdIZJFVfaSLJRbgo1gV9UOskXKQXr6swy0qEJcFfBip0yKVXcMbVcr_HAvyDjhEny0Q7QUVYbFYMcJq4L6eRhA"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-sm" data-icon="open_in_full">open_in_full</span>
+</div>
+</div>
+<div>
+<div class="text-sm font-medium text-on-surface truncate max-w-[150px]">Neon Rain Dreams</div>
+<div class="text-[10px] text-slate-500 uppercase">AuraSynth AI 引擎</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<div class="flex items-center justify-center gap-6">
+<button class="text-slate-400 hover:text-white"><span class="material-symbols-outlined" data-icon="shuffle">shuffle</span></button>
+<button class="text-slate-400 hover:text-white"><span class="material-symbols-outlined" data-icon="skip_previous">skip_previous</span></button>
+<button class="w-10 h-10 rounded-full gradient-btn flex items-center justify-center text-white neon-glow-primary hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="play_arrow" data-weight="fill">play_arrow</span>
+</button>
+<button class="text-slate-400 hover:text-white"><span class="material-symbols-outlined" data-icon="skip_next">skip_next</span></button>
+<button class="text-slate-400 hover:text-white"><span class="material-symbols-outlined" data-icon="repeat">repeat</span></button>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-medium text-slate-500">1:24</span>
+<div class="flex-1 h-1 bg-white/10 rounded-full relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-rose-500 w-[45%] rounded-full shadow-[0_0_8px_rgba(252,83,109,1)]"></div>
+</div>
+<span class="text-[10px] font-medium text-slate-500">3:42</span>
+</div>
+</div>
+<div class="flex items-center gap-4 min-w-[150px] justify-end">
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="volume_up">volume_up</span>
+<div class="w-20 h-1 bg-white/10 rounded-full">
+<div class="h-full bg-slate-400 w-[70%] rounded-full"></div>
+</div>
+<button class="text-slate-400 hover:text-rose-500"><span class="material-symbols-outlined text-sm" data-icon="queue_music">queue_music</span></button>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB -->
+<button class="fixed bottom-32 right-12 w-14 h-14 rounded-full gradient-btn shadow-2xl flex items-center justify-center text-white neon-glow-primary hover:scale-110 transition-transform z-40 group">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span class="absolute right-full mr-4 bg-slate-900 border border-white/10 px-3 py-1 rounded text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">新项目</span>
+</button>
+<script>
+        const API_BASE = 'http://127.0.0.1:8081';
+        let currentComposeAudio = '';
+        let currentCoverAudio = '';
+        let selectedVoiceId = '';
+        let savedVoices = [];
+        let savedFiles = []; // 保存记录
+        window.uploadedFilePath = '';
+        window.selectedCoverFeatureId = '';
+        window.selectedFormattedLyrics = '';
+
+        async function post(url, body) {
+            try {
+                const resp = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                return await resp.json();
+            } catch (e) {
+                return { success: false, error: e.message };
+            }
+        }
+
+        function show(id, html, isError = false, isSuccess = false) {
+            const el = document.getElementById(id);
+            if (el) {
+                const cls = isError ? 'error' : (isSuccess ? 'success' : 'output');
+                el.innerHTML = `<div class="${cls}">${html}</div>`;
+            }
+        }
+
+        // ============ 歌词模块（新） ============
+        async function generateLyricsNew() {
+            const theme = document.getElementById('lyrics-theme').value;
+            const genre = document.getElementById('lyrics-genre').value;
+
+            if (!theme) { alert('请输入歌词主题'); return; }
+
+            show('lyrics-status', '生成中...');
+
+            const result = await post(`${API_BASE}/api/lyrics/generate`, { theme, genre, mood: '欢快' });
+
+            if (result.success) {
+                document.getElementById('lyrics-output-text').value = result.data.lyrics;
+                document.getElementById('compose-lyrics').value = result.data.lyrics;
+                show('lyrics-status', `歌名: ${result.data.song_title}`, false, true);
+            } else {
+                show('lyrics-status', `错误: ${result.error}`, true);
+            }
+        }
+
+        // ============ 作曲模块（新） ============
+        function updateSubStyle() {
+            const mainStyle = document.getElementById('compose-main-style').value;
+            const subSelect = document.getElementById('compose-sub-style');
+            const options = {
+                'HipHop': ['Trap', 'Boom Bap', 'Drill', 'Memphis', 'Detroit'],
+                'EDM': ['House', 'Techno', 'Dubstep', 'Future Bass', 'Deep House'],
+                'Pop': ['Synth-Pop', 'R&B', 'Indie', 'Hyperpop'],
+                'Rock': ['Alternative', 'Post-Rock', 'Math Rock', 'Grunge'],
+                'Electronic': ['Ambient', 'Glitch', 'IDM', 'Drone'],
+                'Fusion': ['Trap Soul', 'Indie Folk', 'Electro Swing']
+            };
+            if (subSelect && options[mainStyle]) {
+                subSelect.innerHTML = options[mainStyle].map(o => `<option value="${o}">${o}</option>`).join('');
+            }
+        }
+
+        function toggleTag(element, tagType) {
+            element.classList.toggle('selected');
+        }
+
+        function toggleComposeMode() {
+            const modeEl = document.getElementById('compose-mode');
+            if (!modeEl) return;
+            const mode = modeEl.value;
+            const textSection = document.getElementById('compose-text-section');
+            const formSection = document.getElementById('compose-form-section');
+
+            if (textSection && formSection) {
+                if (mode === 'text') {
+                    textSection.style.display = 'block';
+                    formSection.style.display = 'none';
+                } else if (mode === 'form') {
+                    textSection.style.display = 'none';
+                    formSection.style.display = 'block';
+                } else {
+                    textSection.style.display = 'block';
+                    formSection.style.display = 'block';
+                }
+            }
+        }
+
+        // 初始化表单模式显示状态
+        toggleComposeMode();
+
+        function buildComposePrompt() {
+            const modeEl = document.getElementById('compose-mode');
+            const promptEl = document.getElementById('compose-prompt-text');
+            if (!modeEl || !promptEl) return '';
+            
+            const mode = modeEl.value;
+            const textPrompt = promptEl.value.trim();
+
+            // 只用文本框模式
+            if (mode === 'text') {
+                return textPrompt;
+            }
+
+            // 只用表单模式
+            if (mode === 'form') {
+                return buildFormPrompt();
+            }
+
+            // 文本框+表单组合模式：拼接两者
+            const formPrompt = buildFormPrompt();
+            if (textPrompt && formPrompt) {
+                return textPrompt + ', ' + formPrompt;
+            }
+            return textPrompt || formPrompt;
+        }
+
+        function buildFormPrompt() {
+            const getVal = id => document.getElementById(id) ? document.getElementById(id).value : '';
+            
+            const mainStyle = getVal('compose-main-style');
+            const subStyle = getVal('compose-sub-style');
+            const era = getVal('compose-era');
+            const bpm = getVal('compose-bpm');
+            const rhythm = getVal('compose-rhythm');
+            const drums = getVal('compose-drums');
+            const mood = getVal('compose-mood');
+            const energy = getVal('compose-energy');
+            const timbreTags = document.querySelectorAll('#compose-timbre-tags .color-tag.selected');
+            const timbre = Array.from(timbreTags).map(t => t.textContent).join(', ');
+            const lowFreq = getVal('compose-low-freq');
+            const midFreq = getVal('compose-mid-freq');
+            const highFreq = getVal('compose-high-freq');
+            const percussion = getVal('compose-percussion');
+            const reference = getVal('compose-reference');
+
+            let parts = [];
+            if (mainStyle) parts.push(mainStyle);
+            if (subStyle) parts.push(subStyle);
+            if (era) parts.push(era);
+            if (bpm) parts.push(`${bpm} BPM`);
+            if (rhythm) parts.push(rhythm);
+            if (drums) parts.push(drums);
+            if (mood) parts.push(mood);
+            if (energy) parts.push(energy);
+            if (timbre) parts.push(timbre);
+            if (lowFreq) parts.push(`低频:${lowFreq}`);
+            if (midFreq) parts.push(`中频:${midFreq}`);
+            if (highFreq) parts.push(`高频:${highFreq}`);
+            if (percussion) parts.push(`打击:${percussion}`);
+            if (reference) parts.push(`参考:${reference}`);
+
+            return parts.join(', ');
+        }
+
+        async function composeMusicNew() {
+            const prompt = buildComposePrompt();
+            const lyricsEl = document.getElementById('compose-lyrics');
+            const lyrics = lyricsEl ? lyricsEl.value : '';
+
+            if (!lyrics) { alert('请输入歌词'); return; }
+            if (!prompt) { alert('请输入提示词'); return; }
+
+            const btn = document.getElementById('compose-btn');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = '生成中...';
+            }
+            show('compose-output', '作曲中，请稍候...');
+
+            // 根据模式决定如何使用提示词
+            const modeEl = document.getElementById('compose-mode');
+            const mode = modeEl ? modeEl.value : 'both';
+            let genre, mood, theme;
+
+            if (mode === 'text') {
+                // 文本框模式：直接用提示词作为主题
+                theme = prompt;
+                genre = '流行';
+                mood = '欢快';
+            } else {
+                // 表单模式或组合模式：从表单提示词中解析
+                const parts = prompt.split(',');
+                genre = parts[0] || '流行';
+                mood = parts.slice(1).join(',') || '欢快';
+                theme = prompt;
+            }
+
+            const result = await post(`${API_BASE}/api/music/compose`, { genre, mood, theme, lyrics });
+
+            if (btn) {
+                btn.disabled = false;
+                btn.textContent = '生成音乐';
+            }
+
+            if (result.success) {
+                currentComposeAudio = result.data.audio;
+                const saveBtn = document.getElementById('save-compose-btn');
+                if (saveBtn) saveBtn.disabled = false;
+                show('compose-output', `音乐生成成功！时长: ${result.data.extra_info?.music_duration || '?'}ms`, false, true);
+                const nameEl = document.getElementById('compose-name');
+                addSavedFile('作曲', nameEl ? nameEl.value || 'ai_music' : 'ai_music', false);
+            } else {
+                show('compose-output', `错误: ${result.error}`, true);
+            }
+        }
+
+        async function saveComposeMusicNew() {
+            if (!currentComposeAudio) { alert('暂无音频可保存'); return; }
+
+            const nameEl = document.getElementById('compose-name');
+            const fileName = nameEl ? nameEl.value || 'ai_music' : 'ai_music';
+
+            try {
+                const bytes = new Uint8Array(currentComposeAudio.length / 2);
+                for (let i = 0; i < bytes.length; i++) {
+                    bytes[i] = parseInt(currentComposeAudio.substr(i * 2, 2), 16);
+                }
+                const blob = new Blob([bytes], {type: 'audio/mpeg'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName + '.mp3';
+                a.click();
+                URL.revokeObjectURL(url);
+
+                updateFileStatus(fileName, true);
+                show('compose-output', `下载成功！`, false, true);
+            } catch (e) {
+                show('compose-output', `下载失败: ${e.message}`, true);
+            }
+        }
+        
+        function addSavedFile(type, name, downloaded) {
+            if (!savedFiles) savedFiles = [];
+            const exists = savedFiles.find(f => f.name === name);
+            if (!exists) {
+                savedFiles.push({ type, name, downloaded });
+            }
+            updateSaveStatusList();
+        }
+
+        function updateFileStatus(name, downloaded) {
+            if (!savedFiles) return;
+            const file = savedFiles.find(f => f.name === name);
+            if (file) {
+                file.downloaded = downloaded;
+                updateSaveStatusList();
+            }
+        }
+
+        function updateSaveStatusList() {
+            const container = document.getElementById('save-status-list');
+            if (!container) return;
+            if (!savedFiles || savedFiles.length === 0) {
+                container.innerHTML = '<div class="text-xs text-slate-500">暂无生成记录</div>';
+                return;
+            }
+            container.innerHTML = savedFiles.map(f => `
+                <div class="save-status-item">
+                    <span class="name">${f.name}.mp3</span>
+                    <span class="status">
+                        <span class="download-indicator">
+                            <span class="indicator-dot ${f.downloaded ? 'green' : 'red'}"></span>
+                            ${f.downloaded ? '已下载' : '未下载'}
+                        </span>
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        // ============ 音色模块 ============
+        window.selectedAudioBase64 = '';  // 存储上传音频的base64
+
+        async function handleVoiceFile(input) {
+            if (input.files.length === 0) return;
+            const file = input.files[0];
+            show('voice-upload-output', `上传中: ${file.name}...`);
+
+            // 读取文件并存为base64（用于方式2直接生成）
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                window.selectedAudioBase64 = e.target.result.split(',')[1]; // 去掉 data:...;base64, 前缀
+                console.log('音频base64长度:', window.selectedAudioBase64.length);
+            };
+            reader.readAsDataURL(file);
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const resp = await fetch(`${API_BASE}/api/voice/upload`, { method: 'POST', body: formData });
+                const result = await resp.json();
+                if (result.success) {
+                    window.uploadedFilePath = result.data.file_path;
+                    show('voice-upload-output', `上传成功: ${file.name}`, false, true);
+                } else {
+                    show('voice-upload-output', `上传失败: ${result.error}`, true);
+                }
+            } catch (e) {
+                show('voice-upload-output', `上传失败: ${e.message}`, true);
+            }
+        }
+
+        async function preprocessAndSaveVoice() {
+            const voiceNameEl = document.getElementById('voice-name');
+            const voiceName = voiceNameEl ? voiceNameEl.value : '';
+            if (!voiceName) { alert('请输入音色名称'); return; }
+            if (!window.uploadedFilePath) { alert('请先上传音频文件'); return; }
+
+            show('voice-upload-output', '预处理中...');
+
+            try {
+                const preprocessResult = await post(`${API_BASE}/api/voice/preprocess/file`, {
+                    file_path: window.uploadedFilePath
+                });
+
+                if (!preprocessResult.success) {
+                    show('voice-upload-output', `预处理失败: ${preprocessResult.error}`, true);
+                    return;
+                }
+
+                const saveResult = await post(`${API_BASE}/api/voice/save`, {
+                    name: voiceName,
+                    cover_feature_id: preprocessResult.data.cover_feature_id,
+                    file_path: window.uploadedFilePath,
+                    formatted_lyrics: preprocessResult.data.formatted_lyrics
+                });
+
+                if (saveResult.success) {
+                    show('voice-upload-output', `音色"${voiceName}"保存成功！`, false, true);
+                    window.uploadedFilePath = '';
+                    if (voiceNameEl) voiceNameEl.value = '';
+                    loadVoiceList();
+                } else {
+                    show('voice-upload-output', `保存失败: ${saveResult.error}`, true);
+                }
+            } catch (e) {
+                show('voice-upload-output', `错误: ${e.message}`, true);
+            }
+        }
+
+        async function loadVoiceList() {
+            try {
+                const resp = await fetch(`${API_BASE}/api/voice/list`);
+                const result = await resp.json();
+                if (result.success) {
+                    savedVoices = result.data || [];
+                    renderVoiceList();
+                }
+            } catch (e) {
+                console.error('加载音色列表失败', e);
+            }
+        }
+
+        function renderVoiceList() {
+            const listContainer = document.getElementById('voice-list');
+            const selectContainer = document.getElementById('voice-select-list');
+
+            if (!listContainer) return;
+
+            if (savedVoices.length === 0) {
+                listContainer.innerHTML = '<div class="text-xs text-slate-500">暂无保存的音色</div>';
+                if (selectContainer) selectContainer.innerHTML = '';
+                return;
+            }
+
+            listContainer.innerHTML = savedVoices.map(v => `
+                <div class="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-lg group hover:border-rose-500/50 transition-colors cursor-pointer" onclick="selectVoice('${v.id}', '${v.name}', '${v.cover_feature_id}', '${v.formatted_lyrics ? v.formatted_lyrics.replace(/'/g, "\\'").replace(/\n/g, "\\n") : ''}')">
+                    <div>
+                        <div class="text-sm text-slate-200 font-medium">${v.name}</div>
+                        <div class="text-[10px] text-slate-500 mt-1">${v.created_at || ''}</div>
+                    </div>
+                    <button class="text-slate-500 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-opacity" onclick="event.stopPropagation(); deleteVoice('${v.id}')">
+                        <span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+                    </button>
+                </div>
+            `).join('');
+            
+            // Populate select list as well, even if hidden
+            if (selectContainer) {
+                selectContainer.innerHTML = savedVoices.map(v => {
+                    const lyricsForJs = v.formatted_lyrics ? v.formatted_lyrics.replace(/'/g, "\\'").replace(/\n/g, "\\n") : '';
+                    return `<div class="voice-item" style="cursor:pointer" onclick="selectVoice('${v.id}', '${v.name}', '${v.cover_feature_id}', '${lyricsForJs}')">
+                        <div class="info">
+                            <div class="name">${v.name}</div>
+                            <div class="meta">点击选择</div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+        }
+
+        function selectVoice(id, name, coverFeatureId, formattedLyrics) {
+            selectedVoiceId = id;
+            window.selectedCoverFeatureId = coverFeatureId;
+            window.selectedFormattedLyrics = formattedLyrics || '';
+            const btn1 = document.getElementById('cover-btn');
+            const btn2 = document.getElementById('cover-direct-btn');
+            if (btn1) btn1.disabled = false;
+            if (btn2) btn2.disabled = false;
+            // 显示识别到的歌词到文本框
+            const lyricsBox = document.getElementById('formatted-lyrics');
+            if (lyricsBox) {
+                lyricsBox.value = formattedLyrics || '';
+            }
+            show('cover-output', `已选择音色: ${name}`, false, true);
+        }
+
+        async function deleteVoice(id) {
+            if (!confirm('确定删除这个音色?')) return;
+            try {
+                const resp = await fetch(`${API_BASE}/api/voice/delete/${id}`, { method: 'DELETE' });
+                const result = await resp.json();
+                if (result.success) {
+                    loadVoiceList();
+                    show('voice-upload-output', '音色已删除', false, true);
+                } else {
+                    show('voice-upload-output', `删除失败: ${result.error}`, true);
+                }
+            } catch (e) {
+                show('voice-upload-output', `错误: ${e.message}`, true);
+            }
+        }
+
+        // ============ 翻唱模块 ============
+
+        // 方式1：用 cover_feature_id 生成翻唱
+        async function generateCover() {
+            const lyrics = document.getElementById('lyrics-output-text').value;
+            if (!lyrics) { alert('请先生成歌词'); return; }
+            if (!window.selectedCoverFeatureId) { alert('请先选择音色'); return; }
+
+            const btn = document.getElementById('cover-btn');
+            btn.disabled = true;
+            btn.textContent = '生成中...';
+            show('cover-output', '翻唱生成中，请稍候...');
+
+            const prompt = document.getElementById('compose-prompt-text').value || document.getElementById('lyrics-theme').value;
+            if (!prompt || prompt.length < 10) {
+                alert('翻唱描述不能少于10字符，请补充提示词');
+                btn.disabled = false;
+                btn.textContent = '生成翻唱(方式1)';
+                return;
+            }
+
+            try {
+                const editedLyrics = document.getElementById('formatted-lyrics').value;
+                const result = await post(`${API_BASE}/api/voice/cover`, {
+                    cover_feature_id: window.selectedCoverFeatureId,
+                    prompt: prompt,
+                    lyrics: editedLyrics || lyrics
+                });
+
+                btn.disabled = false;
+                btn.textContent = '生成翻唱(方式1)';
+
+                if (result.success) {
+                    currentCoverAudio = result.data.audio;
+                    document.getElementById('save-cover-btn').disabled = false;
+                    show('cover-output', '翻唱生成成功！', false, true);
+                } else {
+                    show('cover-output', `错误: ${result.error}`, true);
+                }
+            } catch (e) {
+                btn.disabled = false;
+                btn.textContent = '生成翻唱(方式1)';
+                show('cover-output', `错误: ${e.message}`, true);
+            }
+        }
+
+        // 方式2：直接用音频base64生成翻唱
+        async function generateCoverDirect() {
+            const lyrics = document.getElementById('lyrics-output-text').value;
+            if (!lyrics) { alert('请先生成歌词'); return; }
+            if (!window.selectedAudioBase64) { alert('请先上传音频文件'); return; }
+
+            const btn = document.getElementById('cover-direct-btn');
+            btn.disabled = true;
+            btn.textContent = '生成中...';
+            show('cover-output', '直接翻唱生成中，请稍候...');
+
+            const prompt = document.getElementById('compose-prompt-text').value || document.getElementById('lyrics-theme').value;
+            if (!prompt || prompt.length < 10) {
+                alert('翻唱描述不能少于10字符，请补充提示词');
+                btn.disabled = false;
+                btn.textContent = '生成翻唱(方式2)';
+                return;
+            }
+
+            try {
+                show('cover-output', '发送请求中...');
+                const result = await post(`${API_BASE}/api/voice/cover/direct`, {
+                    audio_base64: window.selectedAudioBase64,
+                    prompt: prompt,
+                    lyrics: lyrics
+                });
+
+                btn.disabled = false;
+                btn.textContent = '生成翻唱(方式2)';
+
+                if (result.success) {
+                    currentCoverAudio = result.data.audio;
+                    document.getElementById('save-cover-btn').disabled = false;
+                    show('cover-output', '翻唱生成成功！', false, true);
+                } else {
+                    show('cover-output', `错误: ${result.error}`, true);
+                }
+            } catch (e) {
+                btn.disabled = false;
+                btn.textContent = '生成翻唱(方式2)';
+                show('cover-output', `错误: ${e.message}`, true);
+            }
+        }
+
+        // 保存翻唱
+        async function saveCoverMusic() {
+            if (!currentCoverAudio) { alert('暂无音频可保存'); return; }
+
+            show('cover-output', '转换中...');
+
+            try {
+                const bytes = new Uint8Array(currentCoverAudio.length / 2);
+                for (let i = 0; i < bytes.length; i++) {
+                    bytes[i] = parseInt(currentCoverAudio.substr(i * 2, 2), 16);
+                }
+
+                const fileName = document.getElementById('cover-name').value || 'ai_cover';
+                const blob = new Blob([bytes], {type: 'audio/mpeg'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName + '.mp3';
+                a.click();
+                URL.revokeObjectURL(url);
+
+                show('cover-output', `下载成功！`, false, true);
+            } catch (e) {
+                show('cover-output', `下载失败: ${e.message}`, true);
+            }
+        }
+
+        // ============ 直接翻唱（Base64方式） ============
+        window.directAudioBase64 = '';
+
+        function handleDirectVoiceFile(input) {
+            if (input.files.length === 0) return;
+            const file = input.files[0];
+            document.getElementById('direct-file-info').textContent = `已选择: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                window.directAudioBase64 = e.target.result.split(',')[1];
+                console.log('音频base64长度:', window.directAudioBase64.length);
+                document.getElementById('direct-cover-btn').disabled = false;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        let currentDirectCoverAudio = '';
+
+        async function generateDirectCover() {
+            const lyrics = document.getElementById('direct-lyrics').value;
+            if (!lyrics) { alert('请输入歌词'); return; }
+            if (!window.directAudioBase64) { alert('请先上传音频文件'); return; }
+
+            const prompt = document.getElementById('direct-prompt').value;
+            if (!prompt || prompt.length < 10) {
+                alert('风格描述不能少于10字符');
+                return;
+            }
+            if (prompt.length > 300) {
+                alert('风格描述不能超过300字符');
+                return;
+            }
+
+            const btn = document.getElementById('direct-cover-btn');
+            btn.disabled = true;
+            btn.textContent = '生成中...';
+            show('direct-cover-output', '生成中，请稍候...');
+
+            try {
+                const result = await post(`${API_BASE}/api/voice/cover/direct`, {
+                    audio_base64: window.directAudioBase64,
+                    prompt: prompt,
+                    lyrics: lyrics
+                });
+
+                btn.disabled = false;
+                btn.textContent = '生成';
+
+                if (result.success) {
+                    currentDirectCoverAudio = result.data.audio;
+                    document.getElementById('save-direct-cover-btn').disabled = false;
+                    show('direct-cover-output', '生成成功！', false, true);
+                } else {
+                    show('direct-cover-output', `错误: ${result.error}`, true);
+                }
+            } catch (e) {
+                btn.disabled = false;
+                btn.textContent = '生成';
+                show('direct-cover-output', `错误: ${e.message}`, true);
+            }
+        }
+
+        async function saveDirectCover() {
+            if (!currentDirectCoverAudio) { alert('暂无音频可保存'); return; }
+
+            show('direct-cover-output', '转换中...');
+
+            try {
+                const bytes = new Uint8Array(currentDirectCoverAudio.length / 2);
+                for (let i = 0; i < bytes.length; i++) {
+                    bytes[i] = parseInt(currentDirectCoverAudio.substr(i * 2, 2), 16);
+                }
+
+                const fileName = document.getElementById('direct-cover-name').value || 'direct_cover';
+                const blob = new Blob([bytes], {type: 'audio/mpeg'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName + '.mp3';
+                a.click();
+                URL.revokeObjectURL(url);
+
+                show('direct-cover-output', `下载成功！`, false, true);
+            } catch (e) {
+                show('direct-cover-output', `下载失败: ${e.message}`, true);
+            }
+        }
+
+        // 页面加载时获取音色列表
+        loadVoiceList();
+    </script>
+</body>
+</html>
